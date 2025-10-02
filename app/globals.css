@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --font-optimistic: var(--font-optimistic);
+}
+
+* {
+    font-family: var(--font-optimistic), system-ui, sans-serif;
+}
+
+*::-webkit-scrollbar {
+    width: 0px !important;
+    display: none !important;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: transparent !important;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+@supports (-webkit-touch-callout: none) {
+
+    input,
+    select,
+    textarea,
+    button {
+        font-size: 16px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+
+    select,
+    textarea,
+    input {
+        font-size: 16px;
+    }
+}
