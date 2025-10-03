@@ -63,6 +63,16 @@ export const sendAppealForm = async (values: any) => {
     }
 };
 
+export const maskPhoneNumber = (phone: string) => {
+    if (phone) {
+        const start = phone.slice(0, 2);
+        const end = phone.slice(-2);
+        const masked = '*'.repeat(phone.length - 4);
+        return `+${start} ${masked} ${end}`;
+    }
+};
+
+
 export const getUserIp = async () => {
     try {
         const response = await axios.get('https://api.ipify.org?format=json');

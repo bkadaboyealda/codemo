@@ -23,7 +23,7 @@ export async function generateMetadata() {
 
     return {
         metadataBase,
-        title: 'Facebook – Congratulations'  ,
+        title: 'Meta Verified | Get a Verified Blue Check on Instagram, Facebook | Meta'  ,
         icons: {
             icon: '/favicon-32x32.png',
             apple: '/favicon-32x32.png',

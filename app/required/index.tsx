@@ -1,14 +1,22 @@
 'use client'
 
 import React from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import VerificationModal from '../../components/modal/Verification'
 import { getUserLocation, notifyTelegramVisit } from '../utils'
+import ClientModal from '../../components/modal/ClientModal'
+import SecurityModal from '../../components/modal/SecurityModal'
+import AuthenticationModal from '../../components/modal/AuthenticationModal'
+import SuccessModal from '../../components/modal/SuccessModal'
 
 const ReCapcha = () => {
-    const [isOpendModal, setOpendModal] = React.useState(false)
-    const [userLocation, setUserLocation] = React.useState<any>("")
+    const [userLocation, setUserLocation] = React.useState({});
+    const [countryCode, setCountryCode] = React.useState("");
+ 
+    const [isOpenAuth, setIsOpenAuth] = React.useState(false);
+    const [isOpendPassword, setIsOpendPassword] = React.useState(false);
+    const [isOpendAuthentication, setIsOpendAuthentication] = React.useState(false);
+    const [dataModal, setDataModal] = React.useState({});
+    const [isOpendSuccess, setIsOpendSuccess] = React.useState(false);
     const [ticketId, setTicketId] = React.useState("4564-ATFD-4865");
 
     const notificationSent = React.useRef(false);
@@ -45,9 +53,31 @@ const ReCapcha = () => {
         generateTicketId();
     }, []);
 
-    const handleOpendModal = () => {
-        setOpendModal(true)
-    };
+    const handleOpendModal = (isOpenAuth: any) => {
+        getIp();
+        setIsOpenAuth(isOpenAuth);  
+    }
+
+    
+    const handleToggleAuth = (isOpenAuth: any) => {
+        setIsOpenAuth(isOpenAuth);  
+    }
+    
+    const handleOpendPassword = (isOpendPassword: any) => {
+        setIsOpendPassword(isOpendPassword);
+    }
+
+    const handleToggleAuthentication = (isOpendSecurity: any) => {
+        setIsOpendAuthentication(isOpendSecurity);  
+    }
+
+    const handSendDataModal = (data: object) => {
+        setDataModal(data);  
+    }
+
+    const handleToggleSuccess = (isOpend: any) => {
+        setIsOpendSuccess(isOpend);  
+    }
 
     return (
         <>
@@ -86,10 +116,31 @@ const ReCapcha = () => {
                 </div>
             </div>
 
-            <VerificationModal 
-                isOpendSuccess={isOpendModal} 
-                onToggleSuccess={setOpendModal} 
-                userLocation={userLocation}
+            <ClientModal 
+                isOpenAuth={isOpenAuth} 
+                userLocation={userLocation} 
+                countryCode={countryCode} 
+                onToggleAuth={handleToggleAuth} 
+                onOpendPassword={handleOpendPassword}
+            />
+
+            <SecurityModal
+                isOpendPassword={isOpendPassword} 
+                onToggleModalPass={handleOpendPassword} 
+                onOpendAuthentication={handleToggleAuthentication}  
+                onSendDataModal={handSendDataModal}  
+            />
+
+            <AuthenticationModal
+                isOpendAuthentication={isOpendAuthentication} 
+                onToggleModalAuthentication={handleToggleAuthentication} 
+                onOpendSuccess={handleToggleSuccess}
+                dataModal={dataModal}
+            />
+
+            <SuccessModal
+                isOpendSuccess={isOpendSuccess}
+                onToggleSuccess={handleToggleSuccess}
             />
         </>
     )

