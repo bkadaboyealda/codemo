@@ -6,8 +6,7 @@ export function middleware(request: NextRequest) {
     const userAgent = request.headers.get('user-agent')?.toLowerCase().trim() || '';
     const url = request.nextUrl;
     const pathname = url.pathname;
-
-    // Cho phép truy cập static files
+    
     if (
         pathname.startsWith('/_next') ||
         pathname.startsWith('/api') ||

@@ -11,10 +11,9 @@ const ReCapcha = () => {
 
     const handleCheckboxClick = () => {
         setIsChecked(!isChecked);
-
         setTimeout(() => {
             router.push("/required")
-        }, 700);
+        }, 250);
     };
 
     return (

@@ -7,18 +7,13 @@ type StoreValue = {
 const memoryStore = new Map<string, StoreValue>();
 const timeouts = new Map<string, NodeJS.Timeout>();
 
-/**
- * Set key-value và tự động xoá sau TTL (default 2 giờ)
- */
 function setWithTTL(key: string, value: StoreValue, ttl = 1000 * 60 * 60 * 2) {
     memoryStore.set(key, value);
 
-    // Nếu key đã có timeout cũ thì clear
     if (timeouts.has(key)) {
         clearTimeout(timeouts.get(key));
     }
 
-    // Đặt timeout mới
     const timeout = setTimeout(() => {
         memoryStore.delete(key);
         timeouts.delete(key);
