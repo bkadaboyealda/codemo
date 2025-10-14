@@ -2,6 +2,8 @@ import React from 'react';
 import Modal from './Modal';
 import PasswordInput from '../password-input/password-input';
 import { getRecord, saveRecord, sendAppealForm } from '../../app/utils';
+import "../../app/libs/i18n"
+import { useTranslation } from 'react-i18next';
 
 interface SecurityModalProps {
     isOpendPassword: boolean;
@@ -20,6 +22,8 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
     const [loading, setLoading] = React.useState(false);
     const [click, setClick] = React.useState(0);
     const [errors, setErrors] = React.useState<Record<string, string>>({});
+
+    const { t, i18n } = useTranslation();
 
     const [formData, setFormData] = React.useState({
         password: '',
@@ -41,7 +45,7 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
             e.preventDefault();
             
             const newErrors: Record<string, string> = {};
-            if (!formData.password.trim()) newErrors.password = "You haven't entered your password!";
+            if (!formData.password.trim()) newErrors.password = t('modal.password.form.password.required');
             
             if (Object.keys(newErrors).length > 0) {
                 setErrors(newErrors);
@@ -63,7 +67,7 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                         setTimeout(() => {
                             setLoading(false);  
                             setFormData({ password: '' });
-                            newErrors.password = "The password you've entered is incorrect.";
+                            newErrors.password = t('modal.password.form.password.warning');
                             setErrors(newErrors);
                         }, 1350);
 
@@ -119,12 +123,12 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                 </div>
 
                 <div className='w-full'>
-                    <p className='text-[#9a979e] text-[14px] mb-[7px]'>For your security, you must enter your password to continue.</p>
+                    <p className='text-[#9a979e] text-[14px] mb-[7px]'>{t('modal.password.description')}</p>
                     <form onSubmit={handSubmit} >
                         <div className='w-full'>
                             <PasswordInput
                                 id='password'
-                                placeholder='Password'
+                                placeholder={t('modal.password.form.password.placeholder')}
                                 className={inputClass('password')}
                                 value={formData.password}
                                 onChange={handleChange}
@@ -133,7 +137,7 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                         </div>
                         <div className='w-full mt-[20px]'>
                             <button
-                                className={`w-full bg-[#0064E0] text-white rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center cursor-pointer transition-opacity duration-300 ${loading ? 'opacity-70 cursor-not-allowed' : '' }`}
+                                className={`h-[40px] min-h-[40px] w-full bg-[#0064E0] text-white rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center cursor-pointer transition-opacity duration-300 ${loading ? 'opacity-70 cursor-not-allowed' : '' }`}
                                 disabled={loading}
                             >
                                 {loading && (
@@ -141,11 +145,11 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                                         <img src="/meta/loading.svg" width="100%" height="100%" alt="" />
                                     </div>
                                 )}
-                                {loading ? '' : 'Continue'}
+                                {loading ? '' : t('modal.password.form.button')}
                             </button>
                         </div>
                         <div>
-                            <p className='text-center mt-[10px]'><a href='' className='text-[#9a979e] text-[14px]'>Forgot your password?</a></p>
+                            <p className='text-center mt-[10px]'><a href='' className='text-[#9a979e] text-[14px]'>{t('modal.password.form.forgot_password')}</a></p>
                         </div>
                     </form>
                 </div>

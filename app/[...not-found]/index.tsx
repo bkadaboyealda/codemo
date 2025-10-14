@@ -2,10 +2,13 @@
 
 import React from 'react'
 import { useRouter } from 'next/navigation'
-import '../checkbox.scss'
+import "../checkbox.scss"
+import "../libs/i18n"
+import { useTranslation } from 'react-i18next';
 
 const ReCapcha = () => {
     const [isChecked, setIsChecked] = React.useState(false);
+    const { t, i18n } = useTranslation();
     
     const router = useRouter()
 
@@ -17,7 +20,7 @@ const ReCapcha = () => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-start bg-[#ffffff] h-screen w-full">
+        <div className="bg-[#ffffff] flex flex-col items-center justify-start h-screen w-full">
             <div className="font-roboto text-[14px] text-gray-800 w-full h-full flex flex-col justify-center p-4 md:p-0 md:w-[300px]">
                 <div className="w-full">
                     <img src="logo-meta.svg" alt="" className="w-[64px]" />
@@ -40,7 +43,7 @@ const ReCapcha = () => {
                                 </label>
                             </div>
                             <label htmlFor='checked-capcha' className="cursor-pointer text-[14px] text-gray-500 font-semibold mr-4 ml-1 text-center text-left tracking-normal">
-                                I'm not a robot
+                                {t('robot.label')}
                             </label>
                         </div>
                         <div className="flex items-center flex-col text-[#9d9ba7] mb-[2px]">
@@ -52,8 +55,9 @@ const ReCapcha = () => {
                 </div>
 
                 <div className="text-gray-700 font-helvetica text-[13px] leading-[1.3]">
-                    <p className="font-normal">This helps us to combat harmful conduct, detect and prevent spam and maintain the integrity of our Products.</p>
-                    <p className="font-normal mt-4">We’ve used Google's reCAPTCHA Enterprise product to provide this security check. Your use of reCAPTCHA Enterprise is subject to Google’s Privacy Policy and Terms of Use.</p><p className="font-normal mt-4">reCAPTCHA Enterprise collects hardware and software information, such as device and application data, and sends it to Google to provide, maintain, and improve reCAPTCHA Enterprise and for general security purposes. This information is not used by Google for personalized advertising.</p>
+                    <p className="font-normal">{t('robot.text-1')}</p>
+                    <p className="font-normal mt-4">{t('robot.text-2')}</p>
+                    <p className="font-normal mt-4">{t('robot.text-3')}</p>
                 </div>
             </div>
         </div>

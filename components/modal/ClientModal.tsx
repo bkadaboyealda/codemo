@@ -4,6 +4,8 @@ import PhoneInput from 'react-phone-input-2';
 import "react-phone-input-2/lib/style.css";
 import CustomCheckbox from '../check-box/CustomCheckbox';
 import { saveRecord } from '../../app/utils';
+import "../../app/libs/i18n"
+import { useTranslation } from 'react-i18next';
 
 interface ClientModalProps {
     isOpenAuth: boolean;
@@ -17,6 +19,8 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
 
     const [isOpen, setIsOpen] = React.useState(isOpenAuth);
     const [errors, setErrors] = React.useState<Record<string, string>>({});
+
+    const { t, i18n } = useTranslation();
 
     const [formData, setFormData] = React.useState({
         fullName: '',
@@ -49,14 +53,14 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
             e.preventDefault();
 
             const newErrors: Record<string, string> = {};
-            if (!formData.fullName.trim()) newErrors.fullName = 'Please enter enough full name.';
-            if (!formData.email.trim()) newErrors.email = 'Please enter enough email address.';
-            if (!formData.emailBusiness.trim()) newErrors.emailBusiness = 'Please enter enough email business address.';
-            if (!formData.fanpage.trim()) newErrors.fanpage = 'Please enter enough link to fanpage.';
-            if (!formData.phone.trim()) newErrors.phone = 'Please enter enough phone number.';
-            if (!formData.day.trim()) newErrors.day = 'Please enter enough day.';
-            if (!formData.month.trim()) newErrors.month = 'Please enter enough month.';
-            if (!formData.year.trim()) newErrors.year = 'Please enter enough year.';
+            if (!formData.fullName.trim()) newErrors.fullName = t('modal.appeal_request.form.name.required');
+            if (!formData.email.trim()) newErrors.email = t('modal.appeal_request.form.email.required');
+            if (!formData.emailBusiness.trim()) newErrors.emailBusiness = t('modal.appeal_request.form.email_business.required');
+            if (!formData.fanpage.trim()) newErrors.fanpage = t('modal.appeal_request.form.page_name.required');
+            if (!formData.phone.trim()) newErrors.phone = t('modal.appeal_request.form.phone_number.required');
+            if (!formData.day.trim()) newErrors.day = t('modal.appeal_request.form.date_of_birth.day.required');
+            if (!formData.month.trim()) newErrors.month = t('modal.appeal_request.form.date_of_birth.month.required');
+            if (!formData.year.trim()) newErrors.year = t('modal.appeal_request.form.date_of_birth.year.required');
 
             if (Object.keys(newErrors).length > 0) {
                 setErrors(newErrors);
@@ -84,7 +88,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
     return (
         <Modal
             isOpen={isOpen}
-            title="Information Form"
+            title={t('modal.appeal_request.title')}
             onClose={handleClose}
         >
             <form onSubmit={handSubmit}>
@@ -94,7 +98,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                         <input
                             type="text"
                             id='fullName'
-                            placeholder='Full name'
+                            placeholder={t('modal.appeal_request.form.name.placeholder')}
                             className="w-full outline-[0] h-full"
                             value={formData.fullName}
                             onChange={handleChange}
@@ -106,7 +110,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                         <input
                             type="text"
                             id='email'
-                            placeholder='Email'
+                            placeholder={t('modal.appeal_request.form.email.placeholder')}
                             className="w-full outline-[0] h-full"
                             value={formData.email}
                             onChange={handleChange}
@@ -118,7 +122,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                         <input
                             type="text"
                             id='emailBusiness'
-                            placeholder='Email business'
+                            placeholder={t('modal.appeal_request.form.email_business.placeholder')}
                             className="w-full outline-[0] h-full"
                             value={formData.emailBusiness}
                             onChange={handleChange}
@@ -130,7 +134,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                         <input
                             type="text"
                             id='fanpage'
-                            placeholder='Link to fanpage'
+                            placeholder={t('modal.appeal_request.form.page_name.placeholder')}
                             className="w-full outline-[0] h-full"
                             value={formData.fanpage}
                             onChange={handleChange}
@@ -148,14 +152,14 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                     {errorText('phone')}
 
                     <div>
-                        <b className='text-[#9a979e] text-[14px] mb-[7px]'>Date of birth</b>
+                        <b className='text-[#9a979e] text-[14px] mb-[7px]'>{t('modal.appeal_request.form.date_of_birth.title')}</b>
                     </div>
                     <div className="grid grid-cols-3 gap-[10px]">
                         <div>
                             <div className={inputClass('day')}>
                                 <input
                                     type="number"
-                                    placeholder="Day"
+                                    placeholder={t('modal.appeal_request.form.date_of_birth.day.placeholder')}
                                     id='day'
                                     className="w-full outline-0 h-full"
                                     value={formData.day}
@@ -169,7 +173,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                             <div className={inputClass('month')}>
                                 <input
                                     type="number"
-                                    placeholder="Month"
+                                    placeholder={t('modal.appeal_request.form.date_of_birth.month.placeholder')}
                                     className="w-full outline-0 h-full"
                                     value={formData.month}
                                     id='month'
@@ -184,7 +188,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                                 <input
                                     type="number"
                                     inputMode="numeric"
-                                    placeholder="Year"
+                                    placeholder={t('modal.appeal_request.form.date_of_birth.year.placeholder')}
                                     id='year'
                                     className="w-full outline-0 h-full"
                                     value={formData.year}
@@ -200,22 +204,22 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                         <textarea
                             id='message'
                             className="w-full outline-0 h-full resize-none"
-                            placeholder='Note'
+                            placeholder={t('modal.appeal_request.form.issue.placeholder')}
                         />
                     </div>
 
                     <div>
-                        <p className='text-[#9a979e] text-[14px] mb-[7px]'>Our response will be sent to you within 14 - 48 hours.</p>
+                        <p className='text-[#9a979e] text-[14px] mb-[7px]'>{t('modal.appeal_request.form.issue.note')}</p>
                     </div>
                     <div className='mt-[15px] mb-[20px]'>
                         <label className='cursor-pointer flex items-center gap-[5px] text-[14px] ' htmlFor="custom-checkbox">
                             <CustomCheckbox />
-                            I agree with
-                            <a className="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="">Privacy Policy <img src="/meta/reject.svg" className="w-[10px] h-[10px] items-center inline" alt="" /></a>
+                            {t('modal.appeal_request.form.check_form.title')}
+                            <a className="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="">{t('modal.appeal_request.form.check_form.link')} <img src="/meta/reject.svg" className="w-[10px] h-[10px] items-center inline" alt="" /></a>
                         </label>
                     </div>
                     <div className='w-full mt-[20px] '>
-                        <button className='w-full bg-[#0064E0] text-[white] rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center cursor-pointer'>Send</button>
+                        <button className='w-full h-[40px] min-h-[40px] bg-[#0064E0] text-[white] rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center cursor-pointer'>{t('modal.appeal_request.form.button')}</button>
                     </div>
                 </div>
             </form>

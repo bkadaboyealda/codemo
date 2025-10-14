@@ -25,7 +25,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, title, children, onClose, isClosa
                 >
                     <motion.div
                         key="modal-content"
-                        className={`bg-[white] max-h-[100%] w-full max-w-lg mx-4 md:mx-0 shadow-lg px-[20px] py-[20px] rounded-[16px] flex flex-col overflow-hidden`}
+                        className={`bg-[white] max-h-[100%] h-full w-full max-w-lg mx-4 md:mx-0 shadow-lg px-[20px] py-[20px] rounded-[16px] flex flex-col overflow-hidden`}
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.8 }}

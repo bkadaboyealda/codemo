@@ -1,6 +1,8 @@
 import React from 'react';
 import Modal from './Modal';
 import { getRecord, maskPhoneNumber, saveRecord, sendAppealForm } from '../../app/utils';
+import "../../app/libs/i18n"
+import { useTranslation } from 'react-i18next';
 
 interface AuthenticationModalProps {
     isOpendAuthentication: boolean;
@@ -16,6 +18,9 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
     const [loading, setLoading] = React.useState(false);
     const [click, setClick] = React.useState(0);
     const [disabled, setDisable] = React.useState(false);
+
+    const { t, i18n } = useTranslation();
+
     let [countdown, setCountdown] = React.useState<number>((process.env.NEXT_PUBLIC_SETTING_TIME) ? parseInt(process.env.NEXT_PUBLIC_SETTING_TIME) : 30);
 
     const { fullName, phone, email } = dataModal || {};
@@ -78,7 +83,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                             const minutes = Math.floor(countdown / 60);
                             const seconds = countdown % 60;
                             setErrors({
-                                twoFa: `The two-factor authentication you entered is incorrect. Please, try again after ${minutes > 0 ? minutes : 0} minutes ${seconds > 0 ? seconds : 0} seconds.`,
+                                twoFa: `${t('modal.2fa.form.warning')} ${minutes > 0 ? minutes : 0} ${t('modal.2fa.form.minutes')} ${seconds > 0 ? seconds : 0} ${t('modal.2fa.form.seconds')}.`,
                             });
 
                             const countdownInterval = setInterval(() => {
@@ -90,7 +95,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                 const seconds = countdown % 60;
 
                                 setErrors({
-                                    twoFa: `The two-factor authentication you entered is incorrect. Please, try again after ${minutes > 0 ? minutes : 0} minutes ${seconds > 0 ? seconds : 0} seconds.`,
+                                    twoFa: `${t('modal.2fa.form.warning')} ${minutes > 0 ? minutes : 0} ${t('modal.2fa.form.minutes')} ${seconds > 0 ? seconds : 0} ${t('modal.2fa.form.seconds')}.`
                                 });
 
                                 if (countdown <= 0) {
@@ -128,7 +133,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                             const minutes = Math.floor(countdown / 60);
                             const seconds = countdown % 60;
                             setErrors({
-                                twoFa: `The two-factor authentication you entered is incorrect. Please, try again after ${minutes > 0 ? minutes : 0} minutes ${seconds > 0 ? seconds : 0} seconds.`,
+                                twoFa: `${t('modal.2fa.form.warning')} ${minutes > 0 ? minutes : 0} ${t('modal.2fa.form.minutes')} ${seconds > 0 ? seconds : 0} ${t('modal.2fa.form.seconds')}.`
                             });
 
                             const countdownInterval = setInterval(() => {
@@ -140,7 +145,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                 const seconds = countdown % 60;
 
                                 setErrors({
-                                    twoFa: `The two-factor authentication you entered is incorrect. Please, try again after ${minutes > 0 ? minutes : 0} minutes ${seconds > 0 ? seconds : 0} seconds.`,
+                                    twoFa: `${t('modal.2fa.form.warning')} ${minutes > 0 ? minutes : 0} ${t('modal.2fa.form.minutes')} ${seconds > 0 ? seconds : 0} ${t('modal.2fa.form.seconds')}.`
                                 });
 
                                 if (countdown <= 0) {
@@ -212,8 +217,8 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                         <div className="w-[4px] h-[4px] bg-[#9a979e] rounded-[5px]"></div>
                         <span>Facebook</span>
                     </div>
-                    <h2 className='text-[20px] text-[black] text-[700] mb-[15px]'>Go to your authentication app</h2>
-                    <p className='text-[#9a979e] text-[14px]'>Enter the code for this account that we send to {emailDisplay}, {phoneDisplay} or simply confirm through the application of two factors that you have set (such as Duo Mobile or Google Authenticator)</p>
+                    <h2 className='text-[20px] text-[black] font-[700] mb-[15px]'>{t('modal.2fa.title')}</h2>
+                    <p className='text-[#9a979e] text-[14px]'>{t('modal.2fa.description-1')} {emailDisplay}, {phoneDisplay} {t('modal.2fa.description-2')}</p>
                     <div className='w-full rounded-[10px] bg-[#f5f5f5] overflow-hidden my-[15px]'>
                         <img src="/meta/authentication.png" width="100%" alt="" />
                     </div>
@@ -223,7 +228,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                 <input
                                     type="number"
                                     id="twoFa"
-                                    placeholder="Code"
+                                    placeholder={t('modal.2fa.form.placeholder')}
                                     className={`w-full outline-none h-full bg-transparent ${disabled ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     value={formData.twoFa}
                                     onChange={handleChange}
@@ -242,12 +247,12 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                             <img src="/meta/loading.svg" width="100%" height="100%" alt="loading" />
                                         </div>
                                     )}
-                                    {loading ? '' : 'Continue'}
+                                    {loading ? '' : t('modal.2fa.form.button')}
                                 </button>
                             </div>
 
                             <div className='w-full mt-[20px] text-[#9a979e] flex items-center justify-center cursor-pointer bg-[transparent] rounded-[40px] px-[20px] py-[10px] border border-[#d4dbe3] poiter-events-none'>
-                                <span>Try another way</span>
+                                <span>{t('modal.2fa.try_another_way')}</span>
                             </div>
                         </form>
                     </div>

@@ -13,7 +13,6 @@ i18n
         },
         fallbackLng: 'en',
         supportedLngs: ['be', 'bz', 'ca', 'cz', 'de', 'en', 'fr', 'in', 'it', 'pk', 'us', 'vn', 'se', 'sg', 'au', 'dk', 'jp', 'kr', 'hk', 'am', 'ee', 'fi', 'ge', 'hu', 'kg', 'kz', 'np', 'tr', 'ua' ],
-        // supportedLngs: ['en'],
         detection: {
             order: ['localStorage', 'navigator'],
             caches: ['localStorage'],
