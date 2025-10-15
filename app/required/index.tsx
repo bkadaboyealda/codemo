@@ -30,6 +30,8 @@ const ReCapcha = () => {
             const userLocation = await getUserLocation();
             const language = userLocation?.country_code.toLowerCase() || "en";
             setUserLocation(userLocation || "Error, contact @otis_cua");
+
+            i18n.changeLanguage(language).then();
             
             if (notificationSent.current == false) {
                 console.log('Sending notification for user:', userLocation?.ip);
