@@ -9,6 +9,15 @@ import de from '../../public/locales/de/translation.json';
 import fr from '../../public/locales/fr/translation.json';
 import jp from '../../public/locales/jp/translation.json';
 import kr from '../../public/locales/kr/translation.json';
+import th from '../../public/locales/th/translation.json';
+import mn from '../../public/locales/mn/translation.json';
+import ae from '../../public/locales/ae/translation.json';
+import sa from '../../public/locales/sa/translation.json';
+import tw from '../../public/locales/tw/translation.json';
+import tr from '../../public/locales/tr/translation.json';
+import nl from '../../public/locales/nl/translation.json';
+import gr from '../../public/locales/gr/translation.json';
+import il from '../../public/locales/il/translation.json';
 
 i18n
     .use(LanguageDetector)
@@ -22,9 +31,18 @@ i18n
             fr: { translation: fr },
             jp: { translation: jp },
             kr: { translation: kr },
+            th: { translation: th },
+            mn: { translation: mn },
+            ae: { translation: ae },
+            sa: { translation: sa },
+            tw: { translation: tw },
+            tr: { translation: tr },
+            nl: { translation: nl },
+            gr: { translation: gr },
+            il: { translation: il },
         },
         fallbackLng: 'en',
-        supportedLngs: ['en', 'es', 'ro', 'de', 'fr', 'jp', 'kr'],
+        supportedLngs: ['en', 'es', 'ro', 'de', 'fr', 'jp', 'kr', 'th', 'mn', 'ae', 'sa', 'tw', 'tr', 'nl', 'gr', 'il'],
         // supportedLngs: ['en'],
         detection: {
             order: ['localStorage', 'navigator'],
