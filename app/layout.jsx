@@ -1,7 +1,5 @@
-import disableDevtool from 'disable-devtool';
 import './globals.css';
 import { DM_Sans } from 'next/font/google';
-import { headers } from 'next/headers';
 import 'antd/dist/reset.css';
 import { optimisticFont } from './fonts';
 
