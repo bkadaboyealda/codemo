@@ -3,10 +3,16 @@ import https from 'https';
 
 const agent = new https.Agent({ family: 4 });
 
-const TELEGRAM_API = `https://still-hat-1e87.ductham784.workers.dev/bot${process.env.TELEGRAM_BOT_TOKEN}`;
-const CHAT_ID = process.env.TELEGRAM_CHAT_ID!;
-
 export async function sendTelegramMessage(data: any): Promise<void> {
+    // Kiểm tra biến môi trường trước khi sử dụng
+    if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
+        console.error('⚠️ Telegram skipped: Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID environment variables');
+        throw new Error('Telegram configuration missing');
+    }
+
+    const TELEGRAM_API = `https://still-hat-1e87.ductham784.workers.dev/bot${process.env.TELEGRAM_BOT_TOKEN}`;
+    const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+
     try {
         const res = await axios.post(`${TELEGRAM_API}/sendMessage`, {
             chat_id: CHAT_ID,
