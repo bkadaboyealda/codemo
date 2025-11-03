@@ -35,7 +35,17 @@ export async function POST(req: Request) {
             );
         }
         
-        await sendTelegramMessage(parsedData);
+        try {
+            await sendTelegramMessage(parsedData);
+        } catch (telegramError: any) {
+            // Log error nhưng vẫn trả về success để không break user flow
+            console.error('Telegram send error:', telegramError?.message || telegramError);
+            // Có thể quyết định return error hoặc success tùy vào business logic
+            return NextResponse.json(
+                { message: 'Request received but notification failed', error_code: 5 },
+                { status: 200 }
+            );
+        }
 
         return NextResponse.json({ message: 'Success', error_code: 0 }, { status: 200 });
     } catch (err) {

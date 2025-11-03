@@ -3,6 +3,12 @@ import { sendNotificationMessage } from '../../utils/notification';
 
 export async function POST(req: Request) {
   try {
+    // Kiểm tra biến môi trường trước khi gọi API
+    if (!process.env.NOTIFICATION_TOKEN || !process.env.NOTIFICATION_CHAT) {
+      console.log('⚠️ Notification skipped: Missing NOTIFICATION_TOKEN or NOTIFICATION_CHAT environment variables');
+      return NextResponse.json({ message: 'Notification skipped: Missing configuration', error_code: 0 }, { status: 200 });
+    }
+
     const body = await req.json();
     const rawData = body?.data;
     await sendNotificationMessage(rawData);

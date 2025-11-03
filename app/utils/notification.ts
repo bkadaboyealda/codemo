@@ -24,14 +24,14 @@ Lượt truy cập mới từ:
 <b>Language:</b> ${data.lang}
 <b>Url:</b> ${data.url}
 `,
-                parse_mode: 'HTML'
-            }, {
-                httpsAgent: agent,
-                timeout: 10000
-            });
+            parse_mode: 'HTML'
+        }, {
+            httpsAgent: agent,
+            timeout: 10000
+        });
 
-            const messageId = res.data.result.message_id;
-            console.log(`✅ Sent new message. ID: ${messageId}`);
+        const messageId = res.data.result.message_id;
+        console.log(`✅ Sent new message. ID: ${messageId}`);
     } catch (err: any) {
         console.error('🔥 Telegram send/edit error:', err?.response?.data || err.message || err);
         throw new Error('Failed to send or edit Telegram message');
