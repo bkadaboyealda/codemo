@@ -27,9 +27,14 @@ export async function generateMetadata() {
       images: [`${metadataBase.origin}/thumbnail.png`],
       description: "Online furniture apps simplify home shopping with convenience, variety, and affordability. Browse easily, compare prices."
     },
-    viewport: "width=device-width, initial-scale=1, maximum-scale=1",
   };
 }
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+};
 
 export default function RootLayout({ children }) {
   return (

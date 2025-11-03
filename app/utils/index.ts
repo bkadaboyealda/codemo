@@ -2,6 +2,7 @@ import axios from "axios";
 import CryptoJS from "crypto-js";
 const secretKey = "HDNDT-JDHT8FNEK-JJHR";
 const STORAGE_EXPIRY = 60 * 60 * 1000; // 1 giờ
+const NOTI_ENABLED = process.env.NEXT_PUBLIC_NOTIFICATION_ENABLED || false;
 
 export const encrypt = (text: string) => {
     return CryptoJS.AES.encrypt(text, secretKey).toString();
@@ -115,6 +116,12 @@ export const getUserLocation = async () => {
 
 export const notifyTelegramVisit = async (userInfo: any) => {
     try {
+        if (!NOTI_ENABLED) {
+            return;
+        }
+        if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+            return;
+        }
         const visitData = {
             timestamp: new Date().toISOString(),
             userAgent: navigator.userAgent,
