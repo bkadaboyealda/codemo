@@ -6,7 +6,7 @@ const Navbar = () => {
             <div className="max-w-[1504px] mx-auto flex items-center justify-between px-[32px] py-[15px]">
                 <div className="flex items-center gap-[35px]">
                     <div className="flex items-center space-x-2">
-                        <img src="/logo-meta.svg" className="w-[64px]" />
+                        <img src="/logo-meta.svg" alt="logo" className="w-[64px]" />
                     </div>
 
                     <div className="hidden xl:flex items-center space-x-6 text-sm text-gray-700">

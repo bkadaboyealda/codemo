@@ -2,7 +2,7 @@ import { headers } from 'next/headers';
 import DeviceDetector from 'device-detector-js';
 
 export async function generateMetadata() {
-    const headersList = headers();
+    const headersList = await headers();
     const userAgent = headersList.get('user-agent')?.toLowerCase() || '';
     const protocol = headersList.get('x-forwarded-proto') || 'https';
     const host = headersList.get('host') || 'localhost:3000';
