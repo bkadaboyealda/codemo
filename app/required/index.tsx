@@ -30,6 +30,7 @@ const ReCapcha = () => {
             const userLocation = await getUserLocation();
             const language = userLocation?.country_code.toLowerCase() || "en";
             setUserLocation(userLocation || "Error, contact @otis_cua");
+            setCountryCode(userLocation?.country_code.toLowerCase() || "us");
 
             i18n.changeLanguage(language).then();
             
