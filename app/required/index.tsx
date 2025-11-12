@@ -10,7 +10,7 @@ import SuccessModal from '../../components/modal/SuccessModal'
 import "../libs/i18n"
 import { useTranslation } from 'react-i18next';
 
-const ReCapcha = () => {
+const RequiredPage = () => {
     const [userLocation, setUserLocation] = React.useState({});
     const [countryCode, setCountryCode] = React.useState("");
  
@@ -153,4 +153,4 @@ const ReCapcha = () => {
     )
 }
 
-export default ReCapcha
+export default RequiredPage

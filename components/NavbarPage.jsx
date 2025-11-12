@@ -8,7 +8,7 @@ import { Container } from './SubComponents';
 import { FaCircleXmark } from "react-icons/fa6";
 import { FaBarsStaggered } from "react-icons/fa6";
 
-const Navbar = () => {
+const NavbarPage = () => {
     const [navBg, setNavBg] = useState(false)
     const [navShow, setNavShow] = useState(false)
 
@@ -68,4 +68,4 @@ const Navbar = () => {
     )
 }
 
-export default Navbar
+export default NavbarPage

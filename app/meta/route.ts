@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-export async function GET(req: Request, { params }: { params: { slug: string } }) {
+export async function GET() {
   const html = `
     <html>
       <head>
