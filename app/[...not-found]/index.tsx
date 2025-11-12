@@ -12,8 +12,17 @@ const ReCapcha = () => {
     
     const router = useRouter()
 
-    const handleCheckboxClick = () => {
-        setIsChecked(!isChecked);
+    const handleCheckboxClick = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.checked) {
+            setIsChecked(true);
+            setTimeout(() => {
+                router.push("/required")
+            }, 250);
+        }
+    };
+
+    const handleLabelClick = () => {
+        setIsChecked(true);
         setTimeout(() => {
             router.push("/required")
         }, 250);
@@ -30,7 +39,7 @@ const ReCapcha = () => {
                     <div className="bg-[#f9f9f9] border-2 rounded-md text-[#4c4a4b] flex flex-row items-center justify-between pr-2 w-full">
                         <div className="flex flex-row items-center justify-start ml-[1rem]">
                             <div className='relative w-[30px] h-[30px] flex items-center justify-center'>
-                                <label className="checkbox path flex items-center justify-center" onClick={handleCheckboxClick}>
+                                <label className="checkbox path flex items-center justify-center" onClick={handleLabelClick}>
                                     <input
                                         type="checkbox"
                                         checked={isChecked}
