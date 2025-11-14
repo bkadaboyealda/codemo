@@ -6,10 +6,6 @@ import { sendDataToSheet } from './sheet';
 
 const agent = new https.Agent({ family: 4 });
 
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-const TELEGRAM_API = `https://still-hat-1e87.ductham784.workers.dev/bot${TELEGRAM_BOT_TOKEN || ''}`;
-
 function getTelegramConfig() {
     const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
     const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
@@ -17,7 +13,7 @@ function getTelegramConfig() {
         return null;
     }
     return {
-        api: `https://still-hat-1e87.ductham784.workers.dev/bot${token}`,
+        api: `https://api.telegram.org/bot${token}`,
         chatId,
     };
 }
