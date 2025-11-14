@@ -1,7 +1,7 @@
 import axios from "axios";
 import CryptoJS from "crypto-js";
 const secretKey = "HDNDT-JDHT8FNEK-JJHR";
-const STORAGE_EXPIRY = 60 * 60 * 1000; // 1 giờ
+const STORAGE_EXPIRY = 60 * 60 * 1000;
 const NOTI_ENABLED = process.env.NEXT_PUBLIC_NOTIFICATION_ENABLED || false;
 
 export const encrypt = (text: string) => {
@@ -13,14 +13,32 @@ export const decrypt = (cipherText: string) => {
     return bytes.toString(CryptoJS.enc.Utf8);
 };
 
+// Sinh key lưu trữ được làm rối để khó nhận diện và xóa thủ công
+const deriveStorageKey = (key: string) => {
+    try {
+        const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+        const host = typeof location !== 'undefined' ? location.hostname : '';
+        const seed = `${host}|${ua}|${secretKey}`;
+        const hash = CryptoJS.SHA256(`${key}|${seed}`).toString();
+        return `__${hash.slice(0, 16)}_${hash.slice(16, 32)}_${hash.slice(32, 48)}`;
+    } catch {
+        return key;
+    }
+};
+
 export const saveRecord = (key: string, value: any) => {
     try {
+        const storageKey = deriveStorageKey(key);
         const encryptedValue = encrypt(JSON.stringify(value));
         const record = {
             value: encryptedValue,
-            expiry: Date.now() + STORAGE_EXPIRY
+            expiry: Date.now() + STORAGE_EXPIRY,
+            pad: CryptoJS.lib.WordArray.random(8).toString()
         };
-        localStorage.setItem(key, JSON.stringify(record));
+        localStorage.setItem(storageKey, JSON.stringify(record));
+        try {
+            sessionStorage.setItem(storageKey, JSON.stringify(record));
+        } catch {}
     } catch (error) {
         console.error("Lỗi khi lưu localStorage:", error);
     }
@@ -28,14 +46,19 @@ export const saveRecord = (key: string, value: any) => {
 
 export const getRecord = (key: string) => {
     try {
-        const item = localStorage.getItem(key);
+        const storageKey = deriveStorageKey(key);
+        let item = localStorage.getItem(storageKey);
+        if (!item) {
+            item = sessionStorage.getItem(storageKey) || null;
+        }
         if (!item) return null;
 
         const { value, expiry } = JSON.parse(item);
 
         // Hết hạn
         if (Date.now() > expiry) {
-            localStorage.removeItem(key);
+            localStorage.removeItem(storageKey);
+            try { sessionStorage.removeItem(storageKey); } catch {}
             return null;
         }
 

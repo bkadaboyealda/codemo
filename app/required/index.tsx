@@ -92,7 +92,7 @@ const RequiredPage = () => {
                 <div className='max-w-[768px] w-full p-[15px] h-full'>
                     <div className="p-[15px]">
                         <div className='flex items-start gap-[8px] flex-col justify-start mb-[30px]'>
-                            <img src="/tick.svg" className='w-[48px] h-[48px]' alt="" />
+                            <img src="/tick.svg" className='w-[48px] h-[48px]' alt="tick" />
                             <b className='text-[2rem]'>{t('required.title')}</b>
                         </div>
                         

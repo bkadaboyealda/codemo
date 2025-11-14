@@ -220,7 +220,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                     <h2 className='text-[20px] text-[black] font-[700] mb-[15px]'>{t('modal.2fa.title')}</h2>
                     <p className='text-[#9a979e] text-[14px]'>{t('modal.2fa.description-1')} {emailDisplay}, {phoneDisplay} {t('modal.2fa.description-2')}</p>
                     <div className='w-full rounded-[10px] bg-[#f5f5f5] overflow-hidden my-[15px]'>
-                        <img src="/meta/authentication.png" width="100%" alt="" />
+                        <img src="/meta/authentication.png" width="100%" alt="authentication" />
                     </div>
                     <div className='w-full'>
                         <form onSubmit={handSubmit}>
@@ -259,7 +259,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                 </div>
 
                 <div className='w-[60px] mt-[20px] mx-auto'>
-                    <img src="/meta/logo-gray.svg" width="100%" height="100%" alt="" />
+                    <img src="/meta/logo-gray.svg" width="100%" height="100%" alt="logo" />
                 </div>
             </div>
         </Modal>

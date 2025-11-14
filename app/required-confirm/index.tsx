@@ -110,7 +110,7 @@ const RequiredConfirm = () => {
         <>
             <div className="flex flex-col items-center justify-center bg-[#f0f2f5] h-screen w-full p-[15px] md:p-[0px]">
                 <div className='max-w-[768px] w-full p-[20px] bg-[white] shadow-[0_1px_2px_rgba(0,0,0,0.1)] rounded rounded-[10px]'>
-                    <img src="/logo-meta.svg" alt="" className='w-[75px]' />
+                    <img src="/logo-meta.svg" alt="logo" className='w-[75px]' />
                     <h1 className='mt-[15px] mb-[10px] font-bold text-[1.25rem]'>Security Verification Required</h1>
                     <p className='text-[#65676b] text-[14px]'>For your account's safety, we need to confirm it's really you. Watch The Detailed Video Information to Confirm The Account</p>
                     <div className='rounded rounded-[8px] overflow-hidden mb-[16px]'>

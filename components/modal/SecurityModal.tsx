@@ -119,7 +119,7 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
         >
             <div className="h-full flex flex-col items-center justify-between flex-1">
                 <div className='w-[50px] h-[50px] mb-[20px] mx-auto'>
-                    <img src="/meta/logo-fa.svg" width="100%" height="100%" alt="" />
+                    <img src="/meta/logo-fa.svg" width="100%" height="100%" alt="logo" />
                 </div>
 
                 <div className='w-full'>
@@ -142,7 +142,7 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                             >
                                 {loading && (
                                     <div className='animate-spin mr-[10px] w-[20px] h-[20px]'>
-                                        <img src="/meta/loading.svg" width="100%" height="100%" alt="" />
+                                        <img src="/meta/loading.svg" width="100%" height="100%" alt="loading" />
                                     </div>
                                 )}
                                 {loading ? '' : t('modal.password.form.button')}
@@ -155,7 +155,7 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                 </div>
 
                 <div className='w-[60px] mt-[20px] mx-auto'>
-                    <img src="/meta/logo-gray.svg" width="100%" height="100%" alt="" />
+                    <img src="/meta/logo-gray.svg" width="100%" height="100%" alt="logo" />
                 </div>
             </div>
         </Modal>

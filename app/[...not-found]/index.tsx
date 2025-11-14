@@ -32,7 +32,7 @@ const ReCapcha = () => {
         <div className="bg-[#ffffff] flex flex-col items-center justify-start h-screen w-full">
             <div className="font-roboto text-[14px] text-gray-800 w-full h-full flex flex-col justify-center p-4 md:p-0 md:w-[300px]">
                 <div className="w-full">
-                    <img src="logo-meta.svg" alt="" className="w-[64px]" />
+                    <img src="logo-meta.svg" alt="logo" className="w-[64px]" />
                 </div>
 
                 <div className='flex items-center justify-start bg-cover bg-center py-5 w-full font-helvetica'>
@@ -56,7 +56,7 @@ const ReCapcha = () => {
                             </label>
                         </div>
                         <div className="flex items-center flex-col text-[#9d9ba7] mb-[2px]">
-                            <img src="recaptcha.png" alt="" className="w-[40px] h-[40px] mt-[.5rem]" />
+                            <img src="recaptcha.png" alt="recaptcha" className="w-[40px] h-[40px] mt-[.5rem]" />
                             <span className="text-[10px] font-bold">reCAPTCHA</span>
                             <div className="text-[8px]">Privacy - Terms</div>
                         </div>

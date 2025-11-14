@@ -31,6 +31,7 @@ const Pricing = () => {
                             src="/vector-1.png"
                             width={120}
                             height={100}
+                            alt="vector-1"
                         />
                         <h3 className='text-secondary text-2xl font-semibold'>Standard</h3>
                         <h2 className='text-secondary text-5xl font-semibold'><sup className='text-3xl'>$</sup> {activePlan == 'month' && '49'}{activePlan == 'anual' && '199'}</h2>
@@ -51,6 +52,7 @@ const Pricing = () => {
                             src="/vector-2.png"
                             width={120}
                             height={100}
+                            alt="vector-2"
                         />
                         <h3 className='text-secondary text-2xl font-semibold'>Premium</h3>
                         <h2 className='text-secondary text-5xl font-semibold'><sup className='text-3xl'>$</sup> {activePlan == 'month' && '78'}{activePlan == 'anual' && '299'}</h2>
@@ -71,6 +73,7 @@ const Pricing = () => {
                             src="/vector-3.png"
                             width={80}
                             height={50}
+                            alt="vector-3"
                         />
                         <h3 className='text-secondary text-2xl font-semibold'>Enterprise</h3>
                         <h2 className='text-secondary text-5xl font-semibold'><sup className='text-3xl'>$</sup> {activePlan == 'month' && '99'}{activePlan == 'anual' && '399'}</h2>

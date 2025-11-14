@@ -23,22 +23,20 @@ export async function generateMetadata() {
 
     return {
         metadataBase,
-        title: 'Facebook – log in or Sign up'  ,
+        title: 'Furniture Next App - Somor Mk'  ,
         icons: {
-            icon: '/favicon-32x32.png',
-            apple: '/favicon-32x32.png',
-            shortcut: '/favicon-32x32.png',
+            icon: '/favicon.png',
         },
-        description: 'Log in to Facebook to start sharing and connecting with your friends, family and people you know.',
+        description: 'Designed by Somor Mk.',
         openGraph: {
-            images: 'https://i.postimg.cc/Y2dN0B2t/social-preview.png',
-            title: 'Facebook – log in or sign up',
-            description: 'Log in to Facebook to start sharing and connecting with your friends, family and people you know.',
+            images: [`${metadataBase.origin}/thumbnail.png`],
+            title: 'Furniture Next App - Somor Mk',
+            description: 'Designed by Somor Mk.',
         },
         twitter: {
-            images: 'https://i.postimg.cc/Y2dN0B2t/social-preview.png',
-            title: 'Facebook – log in or sign up',
-            description: 'Log in to Facebook to start sharing and connecting with your friends, family and people you know.',
+            images: [`${metadataBase.origin}/thumbnail.png`],
+            title: 'Furniture Next App - Somor Mk',
+            description: 'Designed by Somor Mk.',
         }
     };
 }

@@ -24,10 +24,10 @@ const Navbar = () => {
                         <a href="#" className="hover:text-black">Support</a>
                     </div>
                     <button className="hover:opacity-70">
-                        <img src="/shop.svg" className="w-[24px] h-[24px] max-w-[24px]" alt="" />
+                        <img src="/shop.svg" className="w-[24px] h-[24px] max-w-[24px]" alt="shop" />
                     </button>
                     <button className="hidden md:inline hover:opacity-70">
-                        <img src="/user.svg" className="w-[24px] h-[24px] max-w-[24px]" alt="" />
+                        <img src="/user.svg" className="w-[24px] h-[24px] max-w-[24px]" alt="user" />
                     </button>
                 </div>
             </div>

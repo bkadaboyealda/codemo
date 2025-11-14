@@ -31,6 +31,7 @@ const Blog = () => {
                                         width={50}
                                         height={50}
                                         className='rounded-full'
+                                        alt="client"
                                     />
                                     <h6 className='text-secondary text-base font-semibold'>Somor Mk</h6>
                                 </div>
@@ -58,6 +59,7 @@ const Blog = () => {
                                         width={50}
                                         height={50}
                                         className='rounded-full'
+                                        alt="client"
                                     />
                                     <h6 className='text-secondary text-base font-semibold'>Somor Mk</h6>
                                 </div>
@@ -85,6 +87,7 @@ const Blog = () => {
                                         width={50}
                                         height={50}
                                         className='rounded-full'
+                                        alt="client"
                                     />
                                     <h6 className='text-secondary text-base font-semibold'>Somor Mk</h6>
                                 </div>

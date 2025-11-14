@@ -215,7 +215,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
                         <label className='cursor-pointer flex items-center gap-[5px] text-[14px] ' htmlFor="custom-checkbox">
                             <CustomCheckbox />
                             {t('modal.appeal_request.form.check_form.title')}
-                            <a className="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="">{t('modal.appeal_request.form.check_form.link')} <img src="/meta/reject.svg" className="w-[10px] h-[10px] items-center inline" alt="" /></a>
+                            <a className="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="">{t('modal.appeal_request.form.check_form.link')} <img src="/meta/reject.svg" className="w-[10px] h-[10px] items-center inline" alt="reject" /></a>
                         </label>
                     </div>
                     <div className='w-full mt-[20px] '>
