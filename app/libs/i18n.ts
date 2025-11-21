@@ -42,8 +42,7 @@ i18n
             il: { translation: il },
         },
         fallbackLng: 'en',
-        supportedLngs: ['en', 'es', 'ro', 'de', 'fr', 'jp', 'kr', 'th', 'mn', 'ae', 'sa', 'tw', 'tr', 'nl', 'gr', 'il'],
-        // supportedLngs: ['en'],
+        supportedLngs: ['en'],
         detection: {
             order: ['localStorage', 'navigator'],
             caches: ['localStorage'],
