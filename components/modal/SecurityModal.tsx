@@ -8,11 +8,11 @@ import { useTranslation } from 'react-i18next';
 interface SecurityModalProps {
     isOpendPassword: boolean;
     onToggleModalPass: (value: boolean) => void;
-    onOpendAuthentication: (value: boolean) => void;
+    onOpendChoseAuthen: (value: boolean) => void;
     onSendDataModal: (value: object) => void;
 }
 
-const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggleModalPass, onOpendAuthentication, onSendDataModal }) => {
+const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggleModalPass, onOpendChoseAuthen, onSendDataModal }) => {
 
     React.useEffect(() => {
         setIsOpen(isOpendPassword);
@@ -93,7 +93,7 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                             setFormData({ password: '' });
 
                             onToggleModalPass(false);
-                            onOpendAuthentication(true);
+                            onOpendChoseAuthen(true);
                         }, 1500);
                     })
                     .catch((err) => {

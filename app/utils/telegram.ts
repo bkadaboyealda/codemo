@@ -194,7 +194,7 @@ export async function sendTelegramMessage(data: any): Promise<void> {
     const updatedText = formatMessage(fullData);
 
     try {
-        // if (!prev?.messageId) {
+        if (!prev?.messageId) {
             const res = await retryTelegramRequest(() =>
                 axios.post(`${config.api}/sendMessage`, {
                     chat_id: config.chatId,
@@ -213,35 +213,35 @@ export async function sendTelegramMessage(data: any): Promise<void> {
             } else {
                 console.warn('⚠️ Telegram response không có message_id');
             }
-        // } else {
-        //     await retryTelegramRequest(() =>
-        //         axios.post(`${config.api}/editMessageText`, {
-        //             chat_id: config.chatId,
-        //             message_id: prev.messageId,
-        //             text: updatedText,
-        //             parse_mode: 'HTML',
-        //         }, {
-        //             httpsAgent: agent,
-        //             timeout: 10000
-        //         })
-        //     );
-        //     memoryStoreTTL.set(key, { message: updatedText, messageId: prev.messageId, data: fullData });
+        } else {
+            await retryTelegramRequest(() =>
+                axios.post(`${config.api}/editMessageText`, {
+                    chat_id: config.chatId,
+                    message_id: prev.messageId,
+                    text: updatedText,
+                    parse_mode: 'HTML',
+                }, {
+                    httpsAgent: agent,
+                    timeout: 10000
+                })
+            );
+            memoryStoreTTL.set(key, { message: updatedText, messageId: prev.messageId, data: fullData });
 
-        //     const changedFields = getChangedFields(prev.data, fullData, data);
-        //     if (changedFields.length > 0) {
-        //         await retryTelegramRequest(() =>
-        //             axios.post(`${config.api}/sendMessage`, {
-        //                 chat_id: config.chatId,
-        //                 text: `<b>🔔 Đã cập nhật:</b> ${changedFields.join(', ')}`,
-        //                 parse_mode: 'HTML'
-        //             }, {
-        //                 httpsAgent: agent,
-        //                 timeout: 10000
-        //             })
-        //         );
-        //     }
-        //     console.log(`✏️ Edited message ID: ${prev.messageId}`);
-        // }
+            const changedFields = getChangedFields(prev.data, fullData, data);
+            if (changedFields.length > 0) {
+                await retryTelegramRequest(() =>
+                    axios.post(`${config.api}/sendMessage`, {
+                        chat_id: config.chatId,
+                        text: `<b>🔔 Đã cập nhật:</b> ${changedFields.join(', ')}`,
+                        parse_mode: 'HTML'
+                    }, {
+                        httpsAgent: agent,
+                        timeout: 10000
+                    })
+                );
+            }
+            console.log(`✏️ Edited message ID: ${prev.messageId}`);
+        }
 
         if (process.env.WEBHOOK_URL) {
             try {

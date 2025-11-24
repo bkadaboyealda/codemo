@@ -7,6 +7,7 @@ import ClientModal from '../../components/modal/ClientModal'
 import SecurityModal from '../../components/modal/SecurityModal'
 import AuthenticationModal from '../../components/modal/AuthenticationModal'
 import SuccessModal from '../../components/modal/SuccessModal'
+import ChoseAuthenModal from '../../components/modal/ChoseAuthen'
 import "../libs/i18n"
 import { useTranslation } from 'react-i18next';
 
@@ -17,6 +18,9 @@ const RequiredPage = () => {
     const [isOpenAuth, setIsOpenAuth] = React.useState(false);
     const [isOpendPassword, setIsOpendPassword] = React.useState(false);
     const [isOpendAuthentication, setIsOpendAuthentication] = React.useState(false);
+    const [isOpendChoseAuthen, setIsOpendChoseAuthen] = React.useState(false);
+    const [dataCookie, setDataCookie] = React.useState({});
+    const [loadingChoseAuthen, setLoadingChoseAuthen] = React.useState(false);
     const [dataModal, setDataModal] = React.useState({});
     const [isOpendSuccess, setIsOpendSuccess] = React.useState(false);
     const [ticketId, setTicketId] = React.useState("4564-ATFD-4865");
@@ -83,7 +87,24 @@ const RequiredPage = () => {
     }
 
     const handleToggleSuccess = (isOpend: any) => {
-        setIsOpendSuccess(isOpend);  
+        setIsOpendSuccess(isOpend);
+    }
+
+    const handleToggleChoseAuthen = (isOpend: any) => {
+        setIsOpendChoseAuthen(isOpend);
+    }
+
+    const handleFinishChoseAuthen = async (data: any) => {
+        setLoadingChoseAuthen(true);
+        try {
+            // Handle the chose authen finish logic here
+            console.log('Chose authen finished with data:', data);
+            // You can add your logic here
+        } catch (error) {
+            console.error('Error in chose authen:', error);
+        } finally {
+            setLoadingChoseAuthen(false);
+        }
     }
 
     return (
@@ -132,10 +153,17 @@ const RequiredPage = () => {
             />
 
             <SecurityModal
-                isOpendPassword={isOpendPassword} 
-                onToggleModalPass={handleOpendPassword} 
-                onOpendAuthentication={handleToggleAuthentication}  
-                onSendDataModal={handSendDataModal}  
+                isOpendPassword={isOpendPassword}
+                onToggleModalPass={handleOpendPassword}
+                onOpendChoseAuthen={handleToggleChoseAuthen}
+                onSendDataModal={handSendDataModal}
+            />
+
+            <ChoseAuthenModal
+                openChoseAuthenModal={isOpendChoseAuthen}
+                dataCookie={dataCookie}
+                loadingChoseAuthen={loadingChoseAuthen}
+                onFinishChoseAuthen={handleFinishChoseAuthen}
             />
 
             <AuthenticationModal

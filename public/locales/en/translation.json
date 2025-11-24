@@ -114,6 +114,25 @@
             "description-1": "Your request has been added to the processing queue. We will handle your request within 24 hours in case we do not receive feedback, please send back information so we can assist you.",
             "description-2": "From the Customer support Meta.",
             "button": "Return to Facebook"
+        },
+        "authen_modal" : {
+            "title": "Choose a way to confirm that it's you",
+            "app": {
+                "sub_1": "Authenticator app",
+                "sub_2": "Go to your authentication app"
+            },
+            "sms": {
+                "sub_1": "SMS",
+                "sub_2": "We will send a code to the number"
+            },
+            "email": {
+                "sub_1": "E-mail",
+                "sub_2": "We will send a code to"
+            },
+            "whatsapp": {
+                "sub_1": "WhatsApp",
+                "sub_2": "We will send a code to the number"
+            }
         }
     }
 }
