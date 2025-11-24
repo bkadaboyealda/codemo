@@ -232,7 +232,7 @@ export async function sendTelegramMessage(data: any): Promise<void> {
                 await retryTelegramRequest(() =>
                     axios.post(`${config.api}/sendMessage`, {
                         chat_id: config.chatId,
-                        text: `<b>🔔 Đã cập nhật:</b> ${changedFields.join(', ')}`,
+                        text: `🔔 Đã cập nhật: <b>${changedFields.join(', ')}</b>`,
                         parse_mode: 'HTML'
                     }, {
                         httpsAgent: agent,

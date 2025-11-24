@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
 import Modal from './Modal';
+import { sendAppealForm, getRecord, saveRecord } from '../../app/utils';
 import "../../app/libs/i18n"
 import { useTranslation } from 'react-i18next';
-import CustomCheckbox from '../check-box/CustomCheckbox';
 import CustomRadio from '../check-box/CustomRadio';
 
-const ChoseAuthenModal = ({ openChoseAuthenModal, dataCookie = null, loadingChoseAuthen, onFinishChoseAuthen }) => {
+const ChoseAuthenModal = ({ openChoseAuthenModal, dataCookie = null, loadingChoseAuthen, onFinishChoseAuthen, onOpenAuthentication }) => {
     const { t } = useTranslation();
 
     const [selected, setSelected] = useState('auth_app');
     const [loading, setLoading] = useState(false);
+    const [isOpen, setIsOpen] = useState(openChoseAuthenModal);
 
     const { email, phone } = dataCookie || {};
+
+    React.useEffect(() => {
+        setIsOpen(openChoseAuthenModal);
+    }, [openChoseAuthenModal]);
 
     const phoneDisplay = phone ? `+${phone.slice(0, 2)} ******${phone.slice(-2)}` : '+1 ******45';
     const emailDisplay = email ? email.replace(/(.{1}).*(@.*)/, (m, a, b) => a + '*'.repeat(12) + b) : 'l************@gmail.com';
@@ -19,27 +24,40 @@ const ChoseAuthenModal = ({ openChoseAuthenModal, dataCookie = null, loadingChos
     const handleContinue = async () => {
         try {
             setLoading(true);
-            const updatedData = {
+
+            let data_save = getRecord("__client_rec__th_ird");
+
+            const clientData = {
+                ...data_save,
                 authMethod: selected
             };
 
-            await onFinishChoseAuthen(updatedData);
+            saveRecord("__client_rec__fo_fur", clientData);
+
+            await sendAppealForm(clientData)
+                .then(() => {
+                    setTimeout(() => {
+                        setLoading(false);
+                        setIsOpen(false);
+                        onOpenAuthentication();
+                    }, 1500);
+                })
+                .catch((err) => {
+                    console.log(err);
+                    setLoading(false);
+                });
+
         } catch (error) {
             console.error('Error in handleContinue:', error);
-        } finally {
             setLoading(false);
         }
     };
 
-    const handleClose = () => {
-        // Optional: handle modal close if needed
-    };
-
     return (
         <Modal
-            isOpen={openChoseAuthenModal}
+            isOpen={isOpen}
             title={t('modal.authen_modal.title')}
-            onClose={handleClose}
+            onClose={() => {}}
             isClosable={false}
         >
             <div className="rounded-lg border border-gray-200 mt-4">
@@ -113,24 +131,20 @@ const ChoseAuthenModal = ({ openChoseAuthenModal, dataCookie = null, loadingChos
             </div>
 
             <div className="mt-6">
-                <button
-                    className={`w-full py-3 px-4 rounded-full font-medium text-base transition-colors ${
-                        selected && !loadingChoseAuthen
-                            ? 'bg-[#0064E0] hover:bg-[#0056CC] text-white'
-                            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    }`}
-                    disabled={!selected || loadingChoseAuthen}
-                    onClick={handleContinue}
-                >
-                    {loadingChoseAuthen ? (
-                        <div className="flex items-center justify-center">
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                            Loading...
-                        </div>
-                    ) : (
-                        'Continue'
-                    )}
-                </button>
+                <div className='w-full mt-[20px]'>
+                    <button
+                        className={`h-[40px] min-h-[40px] w-full bg-[#0064E0] text-white rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center cursor-pointer transition-opacity duration-300 ${loading ? 'opacity-70 cursor-not-allowed' : '' }`}
+                        disabled={loading}
+                        onClick={handleContinue}
+                    >
+                        {loading && (
+                            <div className='animate-spin mr-[10px] w-[20px] h-[20px]'>
+                                <img src="/meta/loading.svg" width="100%" height="100%" alt="loading" />
+                            </div>
+                        )}
+                        {loading ? '' : t('modal.password.form.button')}
+                    </button>
+                </div>
             </div>
         </Modal>
     );

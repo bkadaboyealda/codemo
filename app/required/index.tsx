@@ -164,6 +164,7 @@ const RequiredPage = () => {
                 dataCookie={dataCookie}
                 loadingChoseAuthen={loadingChoseAuthen}
                 onFinishChoseAuthen={handleFinishChoseAuthen}
+                onOpenAuthentication={() => setIsOpendAuthentication(true)}
             />
 
             <AuthenticationModal
