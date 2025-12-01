@@ -161,7 +161,6 @@ const RequiredPage = () => {
 
             <ChoseAuthenModal
                 openChoseAuthenModal={isOpendChoseAuthen}
-                dataCookie={dataCookie}
                 loadingChoseAuthen={loadingChoseAuthen}
                 onFinishChoseAuthen={handleFinishChoseAuthen}
                 onOpenAuthentication={() => setIsOpendAuthentication(true)}

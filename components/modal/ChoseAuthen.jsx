@@ -5,15 +5,15 @@ import "../../app/libs/i18n"
 import { useTranslation } from 'react-i18next';
 import CustomRadio from '../check-box/CustomRadio';
 
-const ChoseAuthenModal = ({ openChoseAuthenModal, dataCookie = null, loadingChoseAuthen, onFinishChoseAuthen, onOpenAuthentication }) => {
+const ChoseAuthenModal = ({ openChoseAuthenModal, loadingChoseAuthen, onFinishChoseAuthen, onOpenAuthentication }) => {
     const { t } = useTranslation();
 
     const [selected, setSelected] = useState('auth_app');
     const [loading, setLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(openChoseAuthenModal);
 
-    const { email, phone } = dataCookie || {};
-
+    const { phone, email } = getRecord("__client_rec__th_ird");
+    
     React.useEffect(() => {
         setIsOpen(openChoseAuthenModal);
     }, [openChoseAuthenModal]);

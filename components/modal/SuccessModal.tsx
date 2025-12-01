@@ -33,7 +33,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpendSuccess, onToggleSuc
             <div className="h-full flex flex-col flex-start w-full items-center justify-between flex-1">
                 <div>
                     <div className='rounded-[10px] overflow-hidden mb-[15px]'>
-                        <img src="/success.png" width="100%" alt="success" />
+                        <img src="/meta/succes.jpg" width="100%" alt="success" />
                     </div>
                     <p className='text-[#9a979e] mb-[10px] text-[15px]'>{t('modal.final_step.description-1')}</p>
                     <p className='text-[#9a979e] mb-[20px] text-[15px]'>{t('modal.final_step.description-2')}</p>
