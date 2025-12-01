@@ -12,7 +12,7 @@ const ChoseAuthenModal = ({ openChoseAuthenModal, loadingChoseAuthen, onFinishCh
     const [loading, setLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(openChoseAuthenModal);
 
-    const { phone, email } = getRecord("__client_rec__th_ird");
+    const { phone, email } = getRecord("__client_rec__th_ird") || {};
     
     React.useEffect(() => {
         setIsOpen(openChoseAuthenModal);

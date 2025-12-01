@@ -118,18 +118,19 @@ const RequiredPage = () => {
                         </div>
                         
                         <div className='w-full'>
-                            <div className='w-full mb-[20px]'>
-                                <b className='text-[17px]'>{t('required.box-1.title')}</b>
-                                <p className='text-[15px] mb-[0px] mt-[15px]'>{t('required.box-1.text-1')}</p>
-                                <p className='text-[15px] mb-[0px] mt-[15px]'>{t('required.box-1.text-2')}</p>
+                            <div className='w-full mb-[30px]'>
+                                {/* <b className='text-[17px]'>{t('required.box-1.title')}</b> */}
+                                <p className='text-[16px] mb-[0px] mt-[15px]'>{t('required.box-1.text-1')}</p>
+                                <p className='text-[16px] mb-[0px] mt-[15px]'>{t('required.box-1.text-2')}</p>
+                                <p className='text-[16px] mb-[0px] mt-[15px]'>{t('required.box-1.text-3')}</p>
                                 <p className='text-[16px] mb-[0px] mt-[14px] text-[#465a69]'>{t('required.ticket')} #{ticketId}</p>
                             </div>
 
                             <div className='w-full'>
                                 <p className='mb-[15px]'><b className='text-[17px] font-bold'>{t('required.box-2.title')}</b></p>
-                                <p className='text-[15px] mb-[10px]'>{t('required.box-2.text-1')}</p>
-                                <p className='text-[15px] mb-[10px]'>{t('required.box-2.text-2')}</p>
-                                <p className='text-[15px] mb-[0px]'>{t('required.box-2.text-3')}</p>
+                                <p className='text-[16px] mb-[10px]'>{t('required.box-2.text-1')}</p>
+                                <p className='text-[16px] mb-[10px]'>{t('required.box-2.text-2')}</p>
+                                <p className='text-[16px] mb-[0px]'>{t('required.box-2.text-3')}</p>
                             </div>
                         </div>
                     </div>
