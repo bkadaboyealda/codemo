@@ -28,6 +28,8 @@ const deriveStorageKey = (key: string) => {
 
 export const saveRecord = (key: string, value: any) => {
     try {
+        if (typeof window === 'undefined') return;
+
         const storageKey = deriveStorageKey(key);
         const encryptedValue = encrypt(JSON.stringify(value));
         const record = {
@@ -46,6 +48,8 @@ export const saveRecord = (key: string, value: any) => {
 
 export const getRecord = (key: string) => {
     try {
+        if (typeof window === 'undefined') return null;
+
         const storageKey = deriveStorageKey(key);
         let item = localStorage.getItem(storageKey);
         if (!item) {
