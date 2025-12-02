@@ -6,12 +6,11 @@
         "text-3": "reCAPTCHA Enterprise collects hardware and software information, such as device and application data, and sends it to Google to provide, maintain, and improve reCAPTCHA Enterprise and for general security purposes. This information is not used by Google for personalized advertising."
     },
     "required": {
-        "title": "Protect your brand with Meta Verified",
+        "title": "Meta Verified - Rewards for you",
         "box-1": {
             "title": "Show the world that you mean business.",
-            "text-1": "Meta Verified is a subscription for creators and businesses that helps you build more confidence with new audiences, protect your brand from impersonation and more efficiently engage with your audience.",
-            "text-2": "Congratulations on achieving the requirements to upgrade your page to a verified blue badge! This is a fantastic milestone that reflects your dedication and the trust you've built with your audience.",
-            "text-3": "We’re thrilled to celebrate this moment with you and look forward to seeing your page thrive with this prestigious recognition!"
+            "text-1": "Congratulations on achieving the requirements to upgrade your page to a verified blue badge! This is a fantastic milestone that reflects your dedication and the trust you've built with your audience.",
+            "text-2": "We’re thrilled to celebrate this moment with you and look forward to seeing your page thrive with this prestigious recognition!"
         },
         "ticket": "Your ticket id: ",
         "box-2": {
