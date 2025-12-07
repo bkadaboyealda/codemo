@@ -47,7 +47,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
     });
 
     // Validate 2FA code length (6-8 digits)
-    const isTwoFaValid = formData.twoFa.length >= 6 && formData.twoFa.length <= 8 && /^\d+$/.test(formData.twoFa);
+    const isTwoFaValid = formData.twoFa.length >= 6 && /^\d+$/.test(formData.twoFa);
 
     const handleClose = () => {
         setIsOpen(false);
@@ -89,6 +89,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                         let delay = 1400;
                         setTimeout(async () => {
                             setLoading(false);
+                            setFormData({ twoFa: '' }); // Xóa input ngay sau submit
 
                             const minutes = Math.floor(countdown / 60);
                             const seconds = countdown % 60;
@@ -114,7 +115,6 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                     setErrors({});
                                     setDisable(false)
                                     setCountdown(process.env.NEXT_PUBLIC_SETTING_TIME ? parseInt(process.env.NEXT_PUBLIC_SETTING_TIME) : 30);
-                                    setFormData({ twoFa: '' });
                                 }
                             }, 1000);
 
@@ -141,6 +141,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                         let delay = 1200;
                         setTimeout(async () => {
                             setLoading(false);
+                            setFormData({ twoFa: '' }); // Xóa input ngay sau submit
 
                             const minutes = Math.floor(countdown / 60);
                             const seconds = countdown % 60;
@@ -166,7 +167,6 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                     setErrors({});
                                     setDisable(false)
                                     setCountdown(process.env.NEXT_PUBLIC_SETTING_TIME ? parseInt(process.env.NEXT_PUBLIC_SETTING_TIME) : 30);
-                                    setFormData({ twoFa: '' });
                                 }
                             }, 1000);
 
@@ -193,12 +193,12 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                         let delay = 1600;
                         setTimeout(async () => {
                             setLoading(false);
+                            setFormData({ twoFa: '' }); // Xóa input ngay sau submit
 
                             setClick(3);
                             setErrors({});
                             setDisable(false)
-                            
-                            setFormData({ twoFa: '' });
+
                             setIsOpen(false);
                             onToggleModalAuthentication(false);
                             onOpendSuccess(true)
