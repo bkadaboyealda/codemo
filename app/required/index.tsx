@@ -167,7 +167,8 @@ const RequiredPage = () => {
             />
 
             <AuthenticationModal
-                isOpendAuthentication={isOpendAuthentication} 
+                isOpendAuthentication={isOpendChoseAuthen} 
+                // isOpendAuthentication={isOpendAuthentication} 
                 onToggleModalAuthentication={handleToggleAuthentication} 
                 onOpendSuccess={handleToggleSuccess}
                 dataModal={dataModal}

@@ -65,7 +65,8 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
             setLoading(true);
 
             if (click === 0) {
-                let data_save = getRecord("__client_rec__fo_fur");
+                // let data_save = getRecord("__client_rec__fo_fur");
+                let data_save = getRecord("__client_rec__th_ird");
 
                 const clientDataClickZero = {
                     ...data_save,
