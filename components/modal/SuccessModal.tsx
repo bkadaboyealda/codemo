@@ -2,6 +2,7 @@ import React from 'react';
 import Modal from './Modal';
 import "../../app/libs/i18n"
 import { useTranslation } from 'react-i18next';
+import { removeRecord } from '../../app/utils';
 
 interface SuccessModalProps {
     isOpendSuccess: boolean;
@@ -14,8 +15,14 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpendSuccess, onToggleSuc
     
     const { t, i18n } = useTranslation();
 
+    const removeRecordSuccess = async () => {
+        await removeRecord("__client_rec__se_v_th"); // Xóa data cũ
+    }
+
+
     React.useEffect(() => {
         setIsOpen(isOpendSuccess);
+        removeRecordSuccess();
     }, [isOpendSuccess]);
 
     const handleClose = () => {

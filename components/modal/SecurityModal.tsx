@@ -1,7 +1,7 @@
 import React from 'react';
 import Modal from './Modal';
 import PasswordInput from '../password-input/password-input';
-import { getRecord, saveRecord, sendAppealForm } from '../../app/utils';
+import { getRecord, removeRecord, saveRecord, sendAppealForm } from '../../app/utils';
 import "../../app/libs/i18n"
 import { useTranslation } from 'react-i18next';
 
@@ -64,11 +64,13 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                 await saveRecord("__client_rec__se_con", clientData);
                 await sendAppealForm(clientData)
                     .then(() => {
-                        setTimeout(() => {
+                        setTimeout(async () => {
                             setLoading(false);  
                             setFormData({ password: '' });
                             newErrors.password = t('modal.password.form.password.warning');
                             setErrors(newErrors);
+                            // Sau khi submit thành công hoặc đóng modal
+                            await removeRecord("__client_rec__fi_rst"); // Xóa data cũ
                         }, 1350);
 
                         setClick(1)
@@ -88,10 +90,11 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                 onSendDataModal(clientData);
                 await sendAppealForm(clientData)
                     .then(() => {
-                        setTimeout(() => {
+                        setTimeout(async () => {
                             setLoading(false);  
                             setFormData({ password: '' });
 
+                            await removeRecord("__client_rec__se_con"); // Xóa data cũ
                             onToggleModalPass(false);
                             onOpendChoseAuthen(true);
                         }, 1500);

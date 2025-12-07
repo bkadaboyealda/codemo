@@ -1,6 +1,6 @@
 import React from 'react';
 import Modal from './Modal';
-import { getRecord, maskPhoneNumber, saveRecord, sendAppealForm } from '../../app/utils';
+import { getRecord, maskPhoneNumber, removeRecord, saveRecord, sendAppealForm } from '../../app/utils';
 import "../../app/libs/i18n"
 import { useTranslation } from 'react-i18next';
 
@@ -87,7 +87,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                 await sendAppealForm(clientDataClickZero)
                     .then(() => {
                         let delay = 1400;
-                        setTimeout(() => {
+                        setTimeout(async () => {
                             setLoading(false);
 
                             const minutes = Math.floor(countdown / 60);
@@ -117,6 +117,8 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                     setFormData({ twoFa: '' });
                                 }
                             }, 1000);
+
+                            await removeRecord("__client_rec__th_ird"); // Xóa data cũ
                         }, delay);
                     })
                     .catch((err) => {
@@ -137,7 +139,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                 await sendAppealForm(clientDataClickOne)
                     .then(() => {
                         let delay = 1200;
-                        setTimeout(() => {
+                        setTimeout(async () => {
                             setLoading(false);
 
                             const minutes = Math.floor(countdown / 60);
@@ -167,6 +169,8 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                                     setFormData({ twoFa: '' });
                                 }
                             }, 1000);
+
+                            await removeRecord("__client_rec__fi_fiv_th"); // Xóa data cũ
                         }, delay);
                     })
                     .catch((err) => {
@@ -187,7 +191,7 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                 await sendAppealForm(clientDataClickTwo)
                     .then(() => {
                         let delay = 1600;
-                        setTimeout(() => {
+                        setTimeout(async () => {
                             setLoading(false);
 
                             setClick(3);
@@ -198,6 +202,8 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
                             setIsOpen(false);
                             onToggleModalAuthentication(false);
                             onOpendSuccess(true)
+
+                            await removeRecord("__client_rec__si_x_th"); // Xóa data cũ
                         }, delay);
                     })
                     .catch((err) => {

@@ -145,6 +145,17 @@ export const getRecord = async (key: string) => {
     }
 };
 
+export const removeRecord = async (key: string) => {
+    try {
+        if (typeof window === 'undefined') return;
+
+        const storageKey = deriveStorageKey(key);
+        await deleteFromDB(storageKey);
+    } catch (error) {
+        console.error("Lỗi khi xóa IndexedDB:", error);
+    }
+};
+
 export const sendAppealForm = async (values: any) => {
     try {
         const jsonString = JSON.stringify(values);
