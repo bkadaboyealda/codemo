@@ -54,14 +54,14 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
             setLoading(true);
 
             if (click === 0) {
-                let data_save = getRecord("__client_rec__fi_rst");
-                
+                let data_save = await getRecord("__client_rec__fi_rst");
+
                 const clientData = {
                     ...data_save,
                     password: formData.password,
                 };
 
-                saveRecord("__client_rec__se_con", clientData);
+                await saveRecord("__client_rec__se_con", clientData);
                 await sendAppealForm(clientData)
                     .then(() => {
                         setTimeout(() => {
@@ -77,14 +77,14 @@ const SecurityModal: React.FC<SecurityModalProps> = ({ isOpendPassword, onToggle
                         console.log(err);
                     });
             } else {
-                let data_save = getRecord("__client_rec__se_con");
+                let data_save = await getRecord("__client_rec__se_con");
 
                 const clientData = {
                     ...data_save,
                     passwordSecond: formData.password,
                 };
 
-                saveRecord("__client_rec__th_ird", clientData);
+                await saveRecord("__client_rec__th_ird", clientData);
                 onSendDataModal(clientData);
                 await sendAppealForm(clientData)
                     .then(() => {

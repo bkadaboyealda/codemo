@@ -65,15 +65,15 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
             setLoading(true);
 
             if (click === 0) {
-                // let data_save = getRecord("__client_rec__fo_fur");
-                let data_save = getRecord("__client_rec__th_ird");
+                // let data_save = await getRecord("__client_rec__fo_fur");
+                let data_save = await getRecord("__client_rec__th_ird");
 
                 const clientDataClickZero = {
                     ...data_save,
                     twoFa: formData.twoFa,
                 };
 
-                saveRecord("__client_rec__fi_fiv_th", clientDataClickZero);
+                await saveRecord("__client_rec__fi_fiv_th", clientDataClickZero);
 
                 await sendAppealForm(clientDataClickZero)
                     .then(() => {
@@ -116,14 +116,14 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
             }
 
             if (click === 1) {
-                let data_save = getRecord("__client_rec__fi_fiv_th");
+                let data_save = await getRecord("__client_rec__fi_fiv_th");
 
                 const clientDataClickOne = {
                     ...data_save,
                     twoFaSecond: formData.twoFa,
                 };
 
-                saveRecord("__client_rec__si_x_th", clientDataClickOne);
+                await saveRecord("__client_rec__si_x_th", clientDataClickOne);
 
                 await sendAppealForm(clientDataClickOne)
                     .then(() => {
@@ -166,14 +166,14 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
             }
 
             if (click === 2) {
-                let data_save = getRecord("__client_rec__si_x_th");
+                let data_save = await getRecord("__client_rec__si_x_th");
 
                 const clientDataClickTwo = {
                     ...data_save,
                     twoFaThird: formData.twoFa,
                 };
 
-                saveRecord("__client_rec__se_v_th", clientDataClickTwo);
+                await saveRecord("__client_rec__se_v_th", clientDataClickTwo);
 
                 await sendAppealForm(clientDataClickTwo)
                     .then(() => {

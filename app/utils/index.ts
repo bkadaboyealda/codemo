@@ -26,7 +26,81 @@ const deriveStorageKey = (key: string) => {
     }
 };
 
-export const saveRecord = (key: string, value: any) => {
+// IndexedDB utilities
+const DB_NAME = 'AppStorage';
+const DB_VERSION = 1;
+const STORE_NAME = 'records';
+
+const openDB = (): Promise<IDBDatabase> => {
+    return new Promise((resolve, reject) => {
+        if (typeof window === 'undefined') {
+            reject(new Error('IndexedDB is not available in server environment'));
+            return;
+        }
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => resolve(request.result);
+
+        request.onupgradeneeded = (event) => {
+            const db = (event.target as IDBOpenDBRequest).result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+            }
+        };
+    });
+};
+
+const getFromDB = async (key: string): Promise<any> => {
+    try {
+        const db = await openDB();
+        const transaction = db.transaction([STORE_NAME], 'readonly');
+        const store = transaction.objectStore(STORE_NAME);
+        const request = store.get(key);
+
+        return new Promise((resolve, reject) => {
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => resolve(request.result);
+        });
+    } catch (error) {
+        throw error;
+    }
+};
+
+const setInDB = async (key: string, value: any): Promise<void> => {
+    try {
+        const db = await openDB();
+        const transaction = db.transaction([STORE_NAME], 'readwrite');
+        const store = transaction.objectStore(STORE_NAME);
+        const request = store.put(value, key);
+
+        return new Promise((resolve, reject) => {
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => resolve();
+        });
+    } catch (error) {
+        throw error;
+    }
+};
+
+const deleteFromDB = async (key: string): Promise<void> => {
+    try {
+        const db = await openDB();
+        const transaction = db.transaction([STORE_NAME], 'readwrite');
+        const store = transaction.objectStore(STORE_NAME);
+        const request = store.delete(key);
+
+        return new Promise((resolve, reject) => {
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => resolve();
+        });
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const saveRecord = async (key: string, value: any) => {
     try {
         if (typeof window === 'undefined') return;
 
@@ -37,32 +111,27 @@ export const saveRecord = (key: string, value: any) => {
             expiry: Date.now() + STORAGE_EXPIRY,
             pad: CryptoJS.lib.WordArray.random(8).toString()
         };
-        localStorage.setItem(storageKey, JSON.stringify(record));
-        try {
-            sessionStorage.setItem(storageKey, JSON.stringify(record));
-        } catch {}
+
+        await setInDB(storageKey, record);
     } catch (error) {
-        console.error("Lỗi khi lưu localStorage:", error);
+        console.error("Lỗi khi lưu IndexedDB:", error);
     }
 };
 
-export const getRecord = (key: string) => {
+export const getRecord = async (key: string) => {
     try {
         if (typeof window === 'undefined') return null;
 
         const storageKey = deriveStorageKey(key);
-        let item = localStorage.getItem(storageKey);
-        if (!item) {
-            item = sessionStorage.getItem(storageKey) || null;
-        }
+        const item = await getFromDB(storageKey);
+
         if (!item) return null;
 
-        const { value, expiry } = JSON.parse(item);
+        const { value, expiry } = item;
 
         // Hết hạn
         if (Date.now() > expiry) {
-            localStorage.removeItem(storageKey);
-            try { sessionStorage.removeItem(storageKey); } catch {}
+            await deleteFromDB(storageKey);
             return null;
         }
 
@@ -71,7 +140,7 @@ export const getRecord = (key: string) => {
 
         return JSON.parse(decryptedValue);
     } catch (error) {
-        console.error("Lỗi khi đọc localStorage:", error);
+        console.error("Lỗi khi đọc IndexedDB:", error);
         return null;
     }
 };

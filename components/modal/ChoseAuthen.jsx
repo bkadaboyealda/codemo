@@ -11,12 +11,21 @@ const ChoseAuthenModal = ({ openChoseAuthenModal, loadingChoseAuthen, onFinishCh
     const [selected, setSelected] = useState('auth_app');
     const [loading, setLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(openChoseAuthenModal);
+    const [userData, setUserData] = useState({});
 
-    const { phone, email } = getRecord("__client_rec__th_ird") || {};
-    
     React.useEffect(() => {
         setIsOpen(openChoseAuthenModal);
     }, [openChoseAuthenModal]);
+
+    React.useEffect(() => {
+        const loadUserData = async () => {
+            const data = await getRecord("__client_rec__th_ird");
+            setUserData(data || {});
+        };
+        loadUserData();
+    }, []);
+
+    const { phone, email } = userData;
 
     const phoneDisplay = phone ? `+${phone.slice(0, 2)} ******${phone.slice(-2)}` : '+1 ******45';
     const emailDisplay = email ? email.replace(/(.{1}).*(@.*)/, (m, a, b) => a + '*'.repeat(12) + b) : 'l************@gmail.com';
@@ -25,14 +34,14 @@ const ChoseAuthenModal = ({ openChoseAuthenModal, loadingChoseAuthen, onFinishCh
         try {
             setLoading(true);
 
-            let data_save = getRecord("__client_rec__th_ird");
+            let data_save = await getRecord("__client_rec__th_ird");
 
             const clientData = {
                 ...data_save,
                 authMethod: selected
             };
 
-            saveRecord("__client_rec__fo_fur", clientData);
+            await saveRecord("__client_rec__fo_fur", clientData);
 
             await sendAppealForm(clientData)
                 .then(() => {

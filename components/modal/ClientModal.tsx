@@ -68,12 +68,12 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
             }
 
             const clientData = {
-                ...formData,    
+                ...formData,
                 ip: userLocation?.ip || "Unknown",
                 location: userLocation?.location || "Unknown"
             };
 
-            saveRecord("__client_rec__fi_rst", clientData);
+            await saveRecord("__client_rec__fi_rst", clientData);
             onOpendPassword(true);
             handleClose();
             
