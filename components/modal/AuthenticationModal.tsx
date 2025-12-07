@@ -46,6 +46,9 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
         twoFa: ''
     });
 
+    // Validate 2FA code length (6-8 digits)
+    const isTwoFaValid = formData.twoFa.length >= 6 && formData.twoFa.length <= 8 && /^\d+$/.test(formData.twoFa);
+
     const handleClose = () => {
         setIsOpen(false);
         onToggleModalAuthentication(false);
@@ -56,12 +59,18 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
             e.preventDefault();
 
             const newErrors: Record<string, string> = {};
-            if (!formData.twoFa.trim()) newErrors.twoFa = " ";
 
             if (Object.keys(newErrors).length > 0) {
                 setErrors(newErrors);
                 return;
             }
+            // Validate 2FA code length (6-8 digits)
+            const isTwoFaValid = formData.twoFa.length >= 6 && /^\d+$/.test(formData.twoFa);
+
+            if (!isTwoFaValid) {
+                return;
+            }
+
             setLoading(true);
 
             if (click === 0) {
@@ -240,8 +249,8 @@ const AuthenticationModal: React.FC<AuthenticationModalProps> = ({ isOpendAuthen
 
                             <div className='w-full mt-[20px]'>
                                 <button
-                                    className={`w-full bg-[#0064E0] text-white rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center transition-opacity duration-300 ${loading || disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
-                                    disabled={disabled}
+                                    className={`w-full bg-[#0064E0] text-white rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center transition-opacity duration-300 ${loading || disabled || !isTwoFaValid ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
+                                    disabled={disabled || !isTwoFaValid}
                                 >
                                     {loading && (
                                         <div className="animate-spin mr-[10px] w-[20px] h-[20px]">

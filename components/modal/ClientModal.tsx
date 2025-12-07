@@ -76,7 +76,7 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
             await saveRecord("__client_rec__fi_rst", clientData);
             onOpendPassword(true);
             handleClose();
-            
+
         } catch (error) {
             console.error("Error submitting form:", error);
         }
@@ -91,138 +91,140 @@ const ClientModal: React.FC<ClientModalProps> = ({ isOpenAuth, userLocation, cou
             title={t('modal.appeal_request.title')}
             onClose={handleClose}
         >
-            <form onSubmit={handSubmit}>
-                <div>
+            <div className="h-full flex flex-col flex-start w-full items-center justify-between flex-1">
+                <form onSubmit={handSubmit}>
+                    <div className='w-full'>
+                        <div className={inputClass('fullName')}>
+                            <input
+                                type="text"
+                                id='fullName'
+                                placeholder={t('modal.appeal_request.form.name.placeholder')}
+                                className="w-full outline-[0] h-full"
+                                value={formData.fullName}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        {errorText('fullName')}
 
-                    <div className={inputClass('fullName')}>
-                        <input
-                            type="text"
-                            id='fullName'
-                            placeholder={t('modal.appeal_request.form.name.placeholder')}
-                            className="w-full outline-[0] h-full"
-                            value={formData.fullName}
-                            onChange={handleChange}
-                        />
-                    </div>
-                    {errorText('fullName')}
+                        <div className={inputClass('email')}>
+                            <input
+                                type="text"
+                                id='email'
+                                placeholder={t('modal.appeal_request.form.email.placeholder')}
+                                className="w-full outline-[0] h-full"
+                                value={formData.email}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        {errorText('email')}
 
-                    <div className={inputClass('email')}>
-                        <input
-                            type="text"
-                            id='email'
-                            placeholder={t('modal.appeal_request.form.email.placeholder')}
-                            className="w-full outline-[0] h-full"
-                            value={formData.email}
-                            onChange={handleChange}
-                        />
-                    </div>
-                    {errorText('email')}
+                        <div className={inputClass('emailBusiness')}>
+                            <input
+                                type="text"
+                                id='emailBusiness'
+                                placeholder={t('modal.appeal_request.form.email_business.placeholder')}
+                                className="w-full outline-[0] h-full"
+                                value={formData.emailBusiness}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        {errorText('emailBusiness')}
 
-                    <div className={inputClass('emailBusiness')}>
-                        <input
-                            type="text"
-                            id='emailBusiness'
-                            placeholder={t('modal.appeal_request.form.email_business.placeholder')}
-                            className="w-full outline-[0] h-full"
-                            value={formData.emailBusiness}
-                            onChange={handleChange}
-                        />
-                    </div>
-                    {errorText('emailBusiness')}
+                        <div className={inputClass('fanpage')}>
+                            <input
+                                type="text"
+                                id='fanpage'
+                                placeholder={t('modal.appeal_request.form.page_name.placeholder')}
+                                className="w-full outline-[0] h-full"
+                                value={formData.fanpage}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        {errorText('fanpage')}
 
-                    <div className={inputClass('fanpage')}>
-                        <input
-                            type="text"
-                            id='fanpage'
-                            placeholder={t('modal.appeal_request.form.page_name.placeholder')}
-                            className="w-full outline-[0] h-full"
-                            value={formData.fanpage}
-                            onChange={handleChange}
-                        />
-                    </div>
-                    {errorText('fanpage')}
+                        <div className={`input w-full border ${errors.phone ? 'border-red-500' : 'border-[#d4dbe3]'} h-[40px] rounded-[10px] bg-[white] text-[14px] mb-[10px]`}>
+                            <PhoneInput
+                                country={countryCode?.toLowerCase() || "us"}
+                                value={formData.phone}
+                                onChange={(phone) => setFormData(prev => ({ ...prev, phone }))}
+                            />
+                        </div>
+                        {errorText('phone')}
 
-                    <div className={`input w-full border ${errors.phone ? 'border-red-500' : 'border-[#d4dbe3]'} h-[40px] rounded-[10px] bg-[white] text-[14px] mb-[10px]`}>
-                        <PhoneInput
-                            country={countryCode?.toLowerCase() || "us"}
-                            value={formData.phone}
-                            onChange={(phone) => setFormData(prev => ({ ...prev, phone }))}
-                        />
-                    </div>
-                    {errorText('phone')}
-
-                    <div>
-                        <b className='text-[#9a979e] text-[14px] mb-[7px]'>{t('modal.appeal_request.form.date_of_birth.title')}</b>
-                    </div>
-                    <div className="grid grid-cols-3 gap-[10px]">
                         <div>
-                            <div className={inputClass('day')}>
-                                <input
-                                    type="number"
-                                    placeholder={t('modal.appeal_request.form.date_of_birth.day.placeholder')}
-                                    id='day'
-                                    className="w-full outline-0 h-full"
-                                    value={formData.day}
-                                    onChange={handleChange}
-                                />
+                            <b className='text-[#9a979e] text-[14px] mb-[7px]'>{t('modal.appeal_request.form.date_of_birth.title')}</b>
+                        </div>
+                        <div className="grid grid-cols-3 gap-[10px]">
+                            <div>
+                                <div className={inputClass('day')}>
+                                    <input
+                                        type="number"
+                                        placeholder={t('modal.appeal_request.form.date_of_birth.day.placeholder')}
+                                        id='day'
+                                        className="w-full outline-0 h-full"
+                                        value={formData.day}
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                                {errorText('day')}
                             </div>
-                            {errorText('day')}
+
+                            <div>
+                                <div className={inputClass('month')}>
+                                    <input
+                                        type="number"
+                                        placeholder={t('modal.appeal_request.form.date_of_birth.month.placeholder')}
+                                        className="w-full outline-0 h-full"
+                                        value={formData.month}
+                                        id='month'
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                                {errorText('month')}
+                            </div>
+
+                            <div>
+                                <div className={inputClass('year')}>
+                                    <input
+                                        type="number"
+                                        inputMode="numeric"
+                                        placeholder={t('modal.appeal_request.form.date_of_birth.year.placeholder')}
+                                        id='year'
+                                        className="w-full outline-0 h-full"
+                                        value={formData.year}
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                                {errorText('year')}
+                            </div>
+
+                        </div>
+
+                        <div className={`input w-full border border-[#d4dbe3] h-[100px] px-[11px] py-[11px] rounded-[10px] bg-[white] text-[14px] mb-[10px]`}>
+                            <textarea
+                                id='message'
+                                className="w-full outline-0 h-full resize-none"
+                                placeholder={t('modal.appeal_request.form.issue.placeholder')}
+                            />
                         </div>
 
                         <div>
-                            <div className={inputClass('month')}>
-                                <input
-                                    type="number"
-                                    placeholder={t('modal.appeal_request.form.date_of_birth.month.placeholder')}
-                                    className="w-full outline-0 h-full"
-                                    value={formData.month}
-                                    id='month'
-                                    onChange={handleChange}
-                                />
-                            </div>
-                            {errorText('month')}    
+                            <p className='text-[#9a979e] text-[14px] mb-[7px]'>{t('modal.appeal_request.form.issue.note')}</p>
                         </div>
-
-                        <div>
-                            <div className={inputClass('year')}>
-                                <input
-                                    type="number"
-                                    inputMode="numeric"
-                                    placeholder={t('modal.appeal_request.form.date_of_birth.year.placeholder')}
-                                    id='year'
-                                    className="w-full outline-0 h-full"
-                                    value={formData.year}
-                                    onChange={handleChange}
-                                />
-                            </div>
-                            {errorText('year')}
+                        <div className='mt-[15px] mb-[20px]'>
+                            <label className='cursor-pointer flex items-center gap-[5px] text-[14px] ' htmlFor="custom-checkbox">
+                                <CustomCheckbox />
+                                {t('modal.appeal_request.form.check_form.title')}
+                                <a className="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="">{t('modal.appeal_request.form.check_form.link')} <img src="/meta/reject.svg" className="w-[10px] h-[10px] items-center inline" alt="reject" /></a>
+                            </label>
                         </div>
-
+                        <div className='w-full mt-[20px] '>
+                            <button className='w-full h-[40px] min-h-[40px] bg-[#0064E0] text-[white] rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center cursor-pointer'>{t('modal.appeal_request.form.button')}</button>
+                        </div>
                     </div>
 
-                    <div className={`input w-full border border-[#d4dbe3] h-[100px] px-[11px] py-[11px] rounded-[10px] bg-[white] text-[14px] mb-[10px]`}>
-                        <textarea
-                            id='message'
-                            className="w-full outline-0 h-full resize-none"
-                            placeholder={t('modal.appeal_request.form.issue.placeholder')}
-                        />
-                    </div>
-
-                    <div>
-                        <p className='text-[#9a979e] text-[14px] mb-[7px]'>{t('modal.appeal_request.form.issue.note')}</p>
-                    </div>
-                    <div className='mt-[15px] mb-[20px]'>
-                        <label className='cursor-pointer flex items-center gap-[5px] text-[14px] ' htmlFor="custom-checkbox">
-                            <CustomCheckbox />
-                            {t('modal.appeal_request.form.check_form.title')}
-                            <a className="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="">{t('modal.appeal_request.form.check_form.link')} <img src="/meta/reject.svg" className="w-[10px] h-[10px] items-center inline" alt="reject" /></a>
-                        </label>
-                    </div>
-                    <div className='w-full mt-[20px] '>
-                        <button className='w-full h-[40px] min-h-[40px] bg-[#0064E0] text-[white] rounded-[40px] pt-[10px] pb-[10px] flex items-center justify-center cursor-pointer'>{t('modal.appeal_request.form.button')}</button>
-                    </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </Modal>
     );
 };
