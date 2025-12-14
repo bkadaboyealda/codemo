@@ -1,5 +1,4 @@
 import './globals.css';
-import 'antd/dist/reset.css';
 import { optimisticFont } from './fonts';
 
 export { generateMetadata } from './generateMetadata';
