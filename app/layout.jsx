@@ -1,15 +1,18 @@
+'use client';
+
 import './globals.css';
 import { optimisticFont } from './fonts';
-
-export { generateMetadata } from './generateMetadata';
-
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-};
+import disableDevtool from 'disable-devtool';
+import React from 'react';
 
 export default function RootLayout({ children }) {
+
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      disableDevtool();
+    }
+  }, []);
+
   return (
     <html lang="en">
       <body className={`${optimisticFont.variable}`} >
